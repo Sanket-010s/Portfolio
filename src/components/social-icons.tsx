@@ -4,16 +4,16 @@ type IconDef = {
 };
 
 export const socials: Record<string, IconDef> = {
-  whatsapp: {
-    brand: "#25d366",
+  linkedin: {
+    brand: "#0a66c2",
     path: (
       <>
-        <path d="M20 11.8a7.8 7.8 0 1 1-2.2-5.5l1.6-1.6.3 3.1 3.1.3-2 1.9a7.8 7.8 0 0 1-.4 1.8z" />
-        <path d="M9.4 9.2c1.2-1.2 2.6-2.2 4.3-3 .3.9.6 1.9.6 2.1-.1.2-.9.8-1.3.8.5 1.4 1.4 2.3 2.9 2.3.5 0 1.3-.6 1.6-.6-.1.6-.3 1.9-.5 2.3" fill="currentColor" stroke="none" />
+        <rect x="3" y="3" width="18" height="18" rx="3" />
+        <path d="M8 10v6M8 7.5v.1M12 16v-3.5a2 2 0 0 1 4 0V16M16 11.5V16" />
       </>
     ),
   },
-  linkedin: {
+  whatsapp: {
     brand: "#0a66c2",
     path: (
       <>
@@ -38,10 +38,10 @@ export const socials: Record<string, IconDef> = {
       </>
     ),
   },
-  facebook: {
-    brand: "#1877f2",
+  leetcode: {
+    brand: "#ffa116",
     path: (
-      <path d="M14 8.5V6.8c0-.9.6-1.3 1.3-1.3H17V3h-2.3C12 3 11 5 11 6.7v1.8H9v2.8h2V21h3v-9.7h2l.3-2.8h-2.3z" />
+      <path d="M13.5 3.5 9 9h4.5l-4 11.5 8-9H13l3.5-8z" />
     ),
   },
 };

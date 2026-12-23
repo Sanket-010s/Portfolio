@@ -16,9 +16,9 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Developer Portfolio",
+  title: "Sanket Sutar — Developer Portfolio",
   description:
-    "A developers portfolio — a single-page, scroll-driven experience.",
+    "Portfolio of Sanket Sutar — Full-stack developer providing real-world AI solutions.",
 };
 
 export default function RootLayout({

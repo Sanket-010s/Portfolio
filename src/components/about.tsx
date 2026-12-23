@@ -26,12 +26,13 @@ export function About() {
         <TextOutline className="font-display font-bold tracking-tight text-[clamp(2.5rem,8vw,5rem)] leading-[1.05]">
           Dev who ships
           <br />
-          with restraint.
+          with purpose.
         </TextOutline>
         <p className="mt-6 max-w-lg text-base leading-8 text-black/70 md:text-lg md:leading-9">
-          A short, scannable introduction goes here — what you do, what you
-          care about, and the kind of work you want to do next. Keep it
-          minimal. Let the whitespace do the talking.
+          I&rsquo;m Sanket Sutar, a 3rd-year B.Tech CSE student and full-stack developer
+          building real-world AI-powered products. I work across the entire stack —
+          from React frontends to Python backends — and care deeply about clean
+          architecture and shipping things that actually work.
         </p>
       </div>
 

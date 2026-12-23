@@ -1,30 +1,18 @@
 "use client";
 
+import { useForm, ValidationError } from "@formspree/react";
 import { socials, SocialIcon } from "@/components/social-icons";
 import { scrollToSection } from "@/lib/scroll";
 
 const SOCIAL_LINKS: Record<string, string> = {
-  whatsapp: "https://wa.me/923000000000",
-  linkedin: "https://www.linkedin.com/in/ibrahimatfast",
-  github: "https://github.com/ibrahimatfast",
-  instagram: "https://www.instagram.com/ibrahimatfast",
-  facebook: "https://www.facebook.com/muhammad.ibrahim.783390",
+  linkedin: "https://www.linkedin.com/in/sanket-sutar-a4b598339/",
+  github: "https://github.com/Sanket-010s",
+  instagram: "https://www.instagram.com/sanket_sutar_010",
+  leetcode: "https://leetcode.com/u/Sanket-Sutar01/",
 };
 
-const EMAIL = "ibrahimsocial06@gmail.com";
-
 export function Connect() {
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const fd = new FormData(e.currentTarget);
-    const subject = encodeURIComponent(
-      `Portfolio contact from ${fd.get("name")}`
-    );
-    const body = encodeURIComponent(
-      `${fd.get("message")}\n\nReply to: ${fd.get("email")}`
-    );
-    window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
-  };
+  const [state, handleSubmit] = useForm("xgaanzor");
 
   return (
     <footer className="relative px-6 py-20 md:px-16 md:pt-40 md:pb-10">
@@ -55,36 +43,45 @@ export function Connect() {
             ))}
           </div>
 
-          <form onSubmit={handleSubmit} className="w-full max-w-md">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
-              <input
-                name="name"
-                required
-                placeholder="Name"
-                className="rounded-2xl border border-white/10 bg-grey-1 px-4 py-3 text-sm outline-none placeholder:text-grey-2 focus:border-white/40"
-              />
-              <input
-                name="email"
-                type="email"
-                required
-                placeholder="Email"
-                className="rounded-2xl border border-white/10 bg-grey-1 px-4 py-3 text-sm outline-none placeholder:text-grey-2 focus:border-white/40"
-              />
+          {state.succeeded ? (
+            <div className="w-full max-w-md flex items-center justify-center rounded-2xl border border-white/10 bg-grey-1 px-6 py-10 text-sm text-grey-2">
+              ✅ Message sent! I&apos;ll get back to you soon.
             </div>
-            <textarea
-              name="message"
-              required
-              rows={3}
-              placeholder="Message"
-              className="mt-3 w-full resize-none rounded-2xl border border-white/10 bg-grey-1 px-4 py-3 text-sm outline-none placeholder:text-grey-2 focus:border-white/40"
-            />
-            <button
-              type="submit"
-              className="mt-4 w-full sm:w-auto rounded-full bg-fg px-6 py-3 text-sm font-medium text-bg transition-colors hover:bg-accent"
-            >
-              Send
-            </button>
-          </form>
+          ) : (
+            <form onSubmit={handleSubmit} className="w-full max-w-md">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
+                <input
+                  name="name"
+                  required
+                  placeholder="Name"
+                  className="rounded-2xl border border-white/10 bg-grey-1 px-4 py-3 text-sm outline-none placeholder:text-grey-2 focus:border-white/40"
+                />
+                <input
+                  name="email"
+                  type="email"
+                  required
+                  placeholder="Email"
+                  className="rounded-2xl border border-white/10 bg-grey-1 px-4 py-3 text-sm outline-none placeholder:text-grey-2 focus:border-white/40"
+                />
+                <ValidationError field="email" prefix="Email" errors={state.errors} className="text-xs text-red-400 col-span-2" />
+              </div>
+              <textarea
+                name="message"
+                required
+                rows={3}
+                placeholder="Message"
+                className="mt-3 w-full resize-none rounded-2xl border border-white/10 bg-grey-1 px-4 py-3 text-sm outline-none placeholder:text-grey-2 focus:border-white/40"
+              />
+              <ValidationError field="message" prefix="Message" errors={state.errors} className="text-xs text-red-400" />
+              <button
+                type="submit"
+                disabled={state.submitting}
+                className="mt-4 w-full sm:w-auto rounded-full bg-fg px-6 py-3 text-sm font-medium text-bg transition-colors hover:bg-accent disabled:opacity-50"
+              >
+                {state.submitting ? "Sending…" : "Send"}
+              </button>
+            </form>
+          )}
         </div>
       </section>
 

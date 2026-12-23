@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { gsap } from "gsap";
 
-const NAME = "Muhammad Ibrahim";
+const NAME = "Sanket Sutar";
 const ROLE = "Providing Real-World AI Solutions";
 
 export function Hero() {
@@ -94,7 +94,7 @@ export function Hero() {
         className="relative z-10 h-[58vh] w-[min(78vw,380px)] will-change-transform"
       >
         <Image
-          src="/images/profile.png"
+          src="/images/0100 copy.png"
           alt="Portrait"
           fill
           priority
@@ -107,7 +107,7 @@ export function Hero() {
           className="absolute inset-0 opacity-0 transition-opacity duration-300"
         >
           <Image
-            src="/images/profile.png"
+            src="/images/0100 copy.png"
             alt=""
             fill
             priority
@@ -115,6 +115,12 @@ export function Hero() {
             className="object-contain mix-blend-screen contrast-[1.05]"
           />
         </div>
+        {/* Bottom fade erase */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 z-10"
+          style={{ background: "linear-gradient(to top, var(--color-bg) 0%, transparent 100%)" }}
+        />
         <div
           ref={ringRef}
           aria-hidden

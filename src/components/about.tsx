@@ -29,9 +29,9 @@ export function About() {
           with purpose.
         </TextOutline>
         <p className="mt-6 max-w-lg text-base leading-8 text-black/70 md:text-lg md:leading-9">
-          I&rsquo;m Sanket Sutar, a 3rd-year B.Tech CSE student and full-stack developer
+          I&rsquo;m Sanket Sutar, a 3rd-year B.Tech CSE student and developer
           building real-world AI-powered products. I work across the entire stack —
-          from React frontends to Python backends — and care deeply about clean
+          from React frontends to Python & Java(SpringBoot) backends — and care deeply about clean
           architecture and shipping things that actually work.
         </p>
       </div>
